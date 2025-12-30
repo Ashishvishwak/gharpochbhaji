@@ -1,0 +1,1616 @@
+{% load static %}
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <title>Gharpoch Bhaji |  घरपोच भाजी - ताज्या भाज्यांची घरपोच सेवा</title>
+    <link rel="shortcut icon" href="../static/images/favicon.png" type="image/png">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="description" content="घरपोच भाजी अहमदनगरमध्ये ताज्या आणि दर्जेदार भाज्या तुमच्या दारात पोहोचवण्याची सेवा देते. आमच्याकडून ताज्या भाज्या मिळवून तुमच्या आहाराला पौष्टिकता आणि चव जोडा. घरबसल्या सोयीस्कररीत्या ऑर्डर करा आणि ताज्या भाज्यांचा आनंद घ्या.">
+    <meta name="keywords" content="घरपोच भाजी, ताज्या भाज्या, भाजी ऑर्डर करा, भाजी घरपोच सेवा, अहमदनगर भाजी सेवा, दर्जेदार भाज्या, भाजी घरपोच, ऑनलाइन भाजी ऑर्डर, ताज्या भाज्या घरबसल्या, भाजी वितरण">
+    <!-- Link CSS file -->
+    <link rel="stylesheet" href="/static/css/index.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Icons -->
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.2.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.2.0/uicons-thin-rounded/css/uicons-thin-rounded.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.4.2/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.4.2/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.4.2/uicons-brands/css/uicons-brands.css'>
+
+    <!-- Manrope font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <!-- Sora Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <!-- Anek Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@100..800&display=swap" rel="stylesheet">
+
+    <!-- baloo font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+</head>
+<style>
+    .sora {
+        font-family: "Sora", sans-serif;
+    }
+
+    .anek {
+        font-family: "Anek Devanagari", sans-serif;
+    }
+
+    .baloo {
+        font-family: "Baloo 2", sans-serif;
+    }
+
+    .alertBox {
+        /* box-shadow: 0px 0px 10px #0000006b; */
+        box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    }
+</style>
+
+<body>
+ 
+    <header
+        class="w-full h-auto md:h-[70px] pt-[10px] md:pt-[0px] pb-[20px] md:pb-[0px] px-[20px] xl:px-[80px] flex items-center justify-between flex-col gap-[20px] sm:flex-row fixed rounded-b-[30px] sm:rounded-b-[0px] z-[100] border-b">
+        <div class="w-full flex items-center  ">
+            <!-- <div class="lg:hidden h-[40px] w-[40px]">
+                <div id="menu" onclick="menu()" class="h-[40px] w-[40px] flex items-center justify-center bg-[#E5E5E5] cursor-pointer border rounded-full ">
+                    <i class="fi fi-rr-menu-burger text-green-700 relative top-[3px] "></i>
+                </div>
+            </div> -->
+            <div class="w-fit h-auto">
+                <div class="px-[20px] border-r-[2px] w-[120px]">
+                    <img src="../static/images/logo.png" alt="logo" class="w-[130px] h-auto">
+                </div>
+            </div>
+            <!-- <div class=" flex items-start gap-[0px] flex-col px-[10px]">
+                <h1 class="text-[16px] text-nowrap">Delivery in 30 minutes </h1>
+                <button class="text-nowrap">Select location</button>
+            </div> -->
+            <!-- <div class="flex items-start gap-0 flex-col px-3">
+                <h1 class="text-lg">Delivery in 30 minutes</h1>
+                <button id="locationButton" class="text-green-700">Select location</button>
+            </div> -->
+            <!-- Mobile -->
+            <!-- Cart Button -->
+            <div onclick="openCart()" class="pl-[20px] sm:hidden">
+                <button id="cartBtn"
+                    class="h-[40px] pl-[20px]  bg-[#34A853] font-medium text-[#fff] rounded-full flex items-center gap-[10px]">
+                    <i class="fi fi-sr-shopping-bag top-[2px] text-white relative"></i> Cart
+                    <div 
+                        class="px-[20px] h-[100%] bg-green-800 flex items-center justify-center rounded-full">
+                        <p class="font-medium text-white total-amount">₹{{total}}</p>
+
+                    </div>
+                </button>
+            </div>
+        </div>
+        <div class="w-full flex items-center gap-[15px] md:gap-[30px] justify-between">
+            <!-- Search Bar -->
+            <div
+                class="w-[100%] lg:w-[100%] xl:w-[100%]  h-[40px] px-[20px] rounded-full bg-neutral-200 flex items-center gap-[10px] ">
+                <i class="fi fi-rr-search relative top-[2px]"></i>
+                <div class="w-full">
+                    <input type="search" id="search" placeholder="भाजी शोधा ( Search vegitables )"
+                        class="w-[100%] h-[30px] focus:outline-none bg-transparent">
+                </div>
+            </div>
+            <!-- Desktop -->
+            <!-- Cart Button -->
+            <div onclick="openCart()" class="hidden sm:block" title="Cart">
+                <button id="cartBtn2"
+                    class="h-[40px] pl-[20px]  bg-[#34A853] font-medium text-[#fff] rounded-full flex items-center gap-[10px]">
+                    <i class="fi fi-sr-shopping-bag top-[2px] text-white relative"></i> Cart
+                    <div 
+                        class="px-[20px] h-[100%] bg-green-800 flex items-center justify-center rounded-full">
+
+                        <p class="font-medium text-white total-amount">₹{{ total }}</p>
+
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="newAlert"
+        class="w-full flex items-center justify-center fixed bottom-0 lg:bottom-[40px] z-[100]  bg-transparent transition duration-[0.5s]">
+        <div
+            class="alertBox px-[40px] py-[20px] flex w-[1000px] gap-[20px] justify-between items-center rounded-[20px] drop-shadow-xl transition duration-[0.5s] translate-y-[200%]">
+            <p class="sora text-[15px] text-white font-normal">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            </p>
+            <div class="flex items-center gap-[10px] md:gap-[20px]">
+                <div onclick="openCart()"
+                    class="cursor-pointer sora flex items-center gap-[10px] text-[#ffffff] text-[15px] px-[20px] h-[40px] rounded-full bg-[#ffffff72]">
+                    Checkout <i class="hidden md:block fi fi-rr-arrow-right text-[#ffffff]"></i>
+                </div>
+                <div
+                    class="cursor-pointer closeNewAlert w-[40px] h-[40px] rounded-full bg-[#ffffff72] flex items-center justify-center shadow-2xl">
+                    <i class="fi fi-br-cross text-[13px] text-[#ffffff]"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="cartOverlay" class="hidden fixed w-full h-[100vh] top-0 left-0 right-0 bg-[#000000] opacity-50 z-[102]">
+    </div>
+
+    <!-- Cart Section -->
+    <section id="cart"
+        class="w-[360px] sm:w-[500px] h-[100vh] fixed right-0 bg-white translate-x-[100%] transition duration-[0.3s] p-[20px] sm:p-[30px] pb-[60px] flex items-start flex-col gap-[20px] overflow-y-scroll z-[103] ">
+        <div class="w-full  flex items-center justify-between p-[20px]">
+            <h1 class="text-[20px] font-bold text-green-700 sora">My Cart</h1>
+            <div onclick="closeCart()" id="closeCart"
+                class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px]  bg-[#f4f4f4] cursor-pointer">
+                <i class="fi fi-rr-cross text-[15px] relative top-[1px]"></i>
+            </div>
+        </div>
+        <!-- Cart Products -->
+        <div
+            class="cart-container w-full padding-20px bg-[#fbfbfb] flex items-center gap-[15px] rounded-[20px] flex-col">
+
+            <!-- Product -->
+
+        </div>
+        <div class="p-[20px] w-full bg-[#fcfcfc] rounded-[20px]">
+            <button onclick="addProducts()"
+                class="px-[20px] h-[50px] bg-[#f4f4f4] rounded-full text-[#5f5f5f] sora text-[14px] flex items-center gap-[10px] w-full justify-center">
+                {% if total_products == 0%}
+                Add products
+                {% else %}
+                Add more products
+                {% endif %}<i class="fi fi-rr-plus text-[14px]"></i></button>
+        </div>
+
+        <!-- Order Now Btn -->
+
+        <div id="cartBill" class="w-full p-[20px] bg-[#FBFBFB] rounded-[20px] hidden">
+            <h1 class="text-[16px] font-bold">Billing</h1>
+            <div class="w-full flex items-start gap-[5px] flex-col pt-[10px]">
+                <div class="w-full flex items-center justify-between">
+                    <p>Total items in quantity</p>
+                    <p class="total-items">{{ total_items_in_quantity }}</p>
+                </div>
+                <div class="w-full flex items-center justify-between">
+                    <p>Total items in Kilograms</p>
+                    <p class="total-items1">{{ total_items_in_g }}</p>
+                </div>
+                <div class="w-full flex items-center justify-between">
+                    <p>Products total</p>
+                    <p class="total-products">{{ total_products }}</p>
+                </div>
+                <div class="w-full flex items-center justify-between">
+                    <p>Delivery Charges</p>
+                    <p>₹0</p>
+                </div>
+                <div class="w-full flex items-center justify-between">
+                    <p>Handling charge</p>
+                    <p>₹0</p>
+                </div>
+            </div>
+            <div class="w-full flex items-center justify-between pt-[20px]">
+                <h1 class="font-bold text-green-700">Grand total</h1>
+                <p class="font-bold text-green-700 total-amount">₹{{ total }}</p>
+            </div>
+        </div>
+
+        <div id="orderNowNowBtn" class="p-[20px] w-full hidden">
+            <button
+                class=" cursor-not-allowed w-full py-[10px] rounded-full bg-[#34A853] font-bold text-[#fff] order-button"
+                onclick="openForm()">Order now</button>
+        </div>
+
+        <!-- Cancellation Policy -->
+        <div class="w-full bg-[#fbfbfb] p-[20px] rounded-[20px]">
+            <div>
+                <h1 class="font-bold text-green-700">Terms & Conditions</h1>
+                <p class="pt-[10px]">1. खरेदीसाठी किमान रक्कम ₹३०० आवश्यक आहे.<br>
+                    2. Whatsapp पुनर्निर्देशित झाल्यानंतर, आपल्या भाज्या ऑर्डर करण्यासाठी 'Send' बटणावर क्लिक करा.</p>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Home Section  -->
+    <section id="mainSection"
+        class="px-[10px] xl:px-[78px] pt-[170px] lg:pt-[50px] md:pt-[100px] flex items-start flex-col relative top-[0px] lg:top-[70px]">
+        <div class="hidden md:block w-[100%] h-auto bg-[#f4f4f4] rounded-[30px]">
+            <img src="../static/images/banner.png" alt="" class="w-[100%] object-cover">
+        </div>
+        <div class="md:hidden w-[100%] h-auto bg-[#f4f4f4] rounded-[30px]">
+            <img src="../static/images/banner mobile.png" alt="" class="w-[100%] object-cover">
+        </div>
+        <!-- Whats in your mind ? -->
+        <div class="w-full pt-[30px]">
+            {% for category, products in category_product_map.items %}
+            <!-- NotFound Msg -->
+            <div id="notFound" class="w-full flex items-center justify-center {% if products %}hidden{% endif %}">
+                <h1 class="text-center text-[20px] font-medium sora underline-offset-2">Sorry, We don't have this
+                    product<br> but we will add this and let you know</h1>
+            </div>
+            <!-- NotFound Msg Mobile -->
+            <div id="notFound" class="w-full flex items-center justify-center {% if products %}hidden{% endif %}">
+                <h1 class="text-center text-[20px] font-medium sora underline underline-offset-2">Sorry, We don't have
+                    this product<br> but we will add this and let you know</h1>
+            </div>
+            <h1 class="text-[20px] font-medium text-green-800 underline-offset-2 py-[20px] sora">{{ category.name }}
+            </h1>
+            <!-- Products -->
+            <div
+                class="grid gap-[10px] sm:gap-[20px] grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                <!-- Product Template -->
+                {% for product in products %}
+                <div
+                    class="group product-card flex items-start gap-[5px] flex-col p-[8px] rounded-[25px] border cursor-pointer transition duration-[0.2s]">
+                    <div
+                        class="w-full aspect-w-1 aspect-h-1 flex items-center justify-center rounded-2xl bg-white overflow-hidden">
+                        <img src="{{ product.primary_image.url }}" alt="Product Image"
+                            class="object-cover w-full h-full scale-100 group-hover:scale-110 transition duration-[0.3s]">
+                    </div>
+                    <p class="productName w-full truncate pt-1">{{ product.name }}</p>
+                    <p class=" searchTags hidden">{{ product.description }}</p>
+                    <div class="w-full"></div>
+                    <div class="flex items-center w-full justify-between gap-2">
+                        {% if product.is_quantity %}
+                        <p id="gram"
+                            class="text-[13px] sm:text-[14px] px-[10px] py-1 bg-gray-200 w-1/2 flex items-center justify-center rounded-full font-medium">
+                            {{ product.display_weight }} Piece
+                        </p>
+                        {% else %}
+
+                        {% if product.display_weight >= 1000 %}
+                        <p id="gram"
+                            class="text-[13px] sm:text-[14px] px-[10px] py-1 bg-gray-200 w-1/2 flex items-center justify-center rounded-full font-medium">
+                            {{ product.display_weight|divided_by:1000 }} kg
+                        </p>
+                        {% else %}
+                        <p id="gram"
+                            class="text-[13px] sm:text-[14px] px-[10px] py-1 bg-gray-200 w-1/2 flex items-center justify-center rounded-full font-medium">
+                            {{ product.display_weight }} g
+                        </p>
+                        {% endif %}
+                        {% endif %}
+
+                        <p id="price"
+                            class="text-[16px] px-5 py-1 bg-gray-200 w-1/2 flex items-center justify-center rounded-full font-medium text-green-700">
+                            ₹{{ product.price }}
+                        </p>
+                    </div>
+                    <a class="addToCart w-full" href="#" data-product-id="{{ product.id }}">
+                        <button
+                            class="text-[14px] sm:text-[14px]  w-full flex items-center justify-center rounded-full px-5 py-2 transition duration-[0.3s] {% if product.id in cart_product_ids %}bg-[#34A853] text-white{% else %}bg-gray-200 text-[#5f5f5f]{% endif %} font-semibold mt-1">
+                            {% if product.id in cart_product_ids %}Added to Cart{% else %}Add to Cart{% endif %}
+                        </button>
+                    </a>
+                </div>
+                {% endfor %}
+                <!-- End of Product Template -->
+            </div>
+            {% endfor %}
+        </div>
+        <!-- Footer -->
+        <footer
+            class="w-full p-[40px] bg-[#f4f4f4] mt-[70px] rounded-t-[40px] flex items-start gap-[50px] flex-col md:flex-row justify-between">
+            <div class="w-full md:w-[50%]">
+                <div class="flex items-start flex-col gap-[20px]">
+                    <img src="/static/images/logo.png" alt="" class="w-[100px] h-auto">
+                    <p>"घरपोच भाजी" अहमदनगरमध्ये ताज्या आणि दर्जेदार भाज्या तुमच्या दारात पोहोचवण्याची सेवा देते.
+                        आमच्याकडून ताज्या भाज्या मिळवून तुमच्या आहाराला पौष्टिकता आणि चव जोडा. घरबसल्या सोयीस्कररीत्या
+                        ऑर्डर करा आणि ताज्या भाज्यांचा आनंद घ्या.</p>
+
+                </div>
+            </div>
+            <div class="flex items-start md:items-center flex-col gap-[10px] w-[50%] justify-start ">
+                <div class="flex items-start flex-col gap-[10px]">
+                    <h1 class="sora">Social links</h1>
+                    <div class="flex items-center gap-4 ">
+                        <a href="https://www.instagram.com/paripurna_industries?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+                            <div
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#fff] rounded-full group hover:bg-[#34A853] transition duration-[0.3s] cursor-pointer">
+                                <i class="fi fi-brands-instagram text-[18px] group-hover:text-[#fff] "></i>
+                            </div>
+                        </a>
+                        <a href="https://www.facebook.com/paripurnatiffin/" target="_blank">
+                            <div
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#fff] rounded-full group hover:bg-[#34A853]">
+                                <i class="fi fi-brands-facebook text-[21px] group-hover:text-[#fff] "></i>
+                            </div>
+                        </a>
+                        <!-- <a href="/">
+                            <div
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#fff] rounded-full group hover:bg-[#34A853]">
+                                <i class="fi fi-brands-telegram text-[21px] group-hover:text-[#fff] "></i>
+                            </div>
+                        </a> -->
+                    </div>
+                </div>
+
+            </div>
+
+        </footer>
+        <div class="w-full bg-gray-200 px-[20px] py-[10px] flex items-center justify-center">
+            <p>Copyright © 2025 <a href=""
+                    class="cursor-not-allowed hover:underline hover:text-green-700 underline-offset-2">gharpochbhaji.com</a>
+            </p>
+        </div>
+    </section>
+
+    <div id="formOverlay"
+        class="hidden flex items-center justify-center w-[100%] h-[100vh] fixed top-0 left-0 right-0 bottom-0 bg-black opacity-50 z-[100]">
+    </div>
+    <section id="formSection"
+        class="flex items-center justify-center h-[100vh] w-full fixed top-0 left-0 right-0  z-[101] translate-y-[100%] transition duration-[0.5s]">
+        <div
+            class="m-[20px] w-[750px] bg-white relative z-[101] opacity-100 py-[40px]  px-[20px] md:p-[40px] rounded-[20px] border shadow-xl flex items-start justify-center gap-[30px] flex-col">
+            <div class="flex items-center justify-between w-full">
+                <h1 class="sora text-[24px]">Fill this form</h1>
+                <div onclick="closeForm()"
+                    class="cursor-pointer h-[40px] w-[40px] flex items-center justify-center bg-[#f4f4f4] rounded-[10px]">
+                    <i class="fi fi-rr-cross text-[16px] relative top-[3px]"></i>
+                </div>
+            </div>
+            <form id="orderForm" action="{% url 'customer_info' %}" method="post"
+                class="w-full flex items-center justify-center flex-col gap-[10px] md:gap-[20px]" novalidate>
+                {% csrf_token %}
+                <div class="flex flex-col md:flex-row items-center justify-between gap-[30px] w-full">
+                    <div class="flex items-start justify-start gap-1 flex-col w-full">
+                        <label for="name" class="sora font-normal">Full name</label>
+                        <input name="name" id="name" type="text" placeholder="Enter your full name"
+                            class="w-full px-[20px] py-[6px] outline-none bg-white border rounded-[10px]">
+                        <span class="text-red-500 text-sm hidden" id="nameError">Please enter your full name.</span>
+                    </div>
+                    <div class="flex items-start justify-start gap-1 flex-col w-full">
+                        <label for="contactnumber" class="sora font-normal">Mobile number</label>
+                        <input id="contactnumber" name="contactnumber" type="tel" maxlength="10"
+                            placeholder="Enter your mobile number"
+                            class="w-full px-[20px] py-[6px] outline-none bg-white border rounded-[10px]">
+                        <span class="text-red-500 text-sm hidden" id="contactError">Please enter a valid mobile
+                            number.</span>
+                    </div>
+                </div>
+                <div class="flex items-start justify-start gap-1 flex-col w-full">
+                    <label for="address" class="sora font-normal">Address</label>
+                    <input id="address" name="address" type="text" placeholder="Enter your Address"
+                        class="w-full px-[20px] py-[6px] outline-none bg-white border rounded-[10px]">
+                    <span class="text-red-500 text-sm hidden" id="addressError">Please enter your address.</span>
+                </div>
+                <div class="flex items-start justify-start w-full pt-[10px] md:pt-[0px]">
+                    <button type="submit"
+                        class="bg-gradient-to-b from-green-600 to-green-700 rounded-[12px] px-[22px] py-[8px] text-white flex items-center gap-[12px] sora font-normal text-[14px]">Order
+                        Now <i class="fi fi-rr-shipping-fast text-white relative top-[2px]"></i></button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <script>
+        // After Reload Function Will Load
+
+        // document.addEventListener('DOMContentLoaded', function () {
+
+        //     disableBtn(data);
+        // });
+        // ----------------------------------------- Open Cart and Close Cart Function --------------------------------------------
+        // open cart
+        function openCart() {
+            document.body.style.overflow = "hidden";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "block";
+
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(0px)";
+        }
+        // Close Cart  
+        function closeCart() {
+            document.body.style.overflow = "scroll";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "none";
+
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(100%)";
+        }
+        // Add More Products Products
+        function addProducts() {
+            document.body.style.overflow = "auto";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "none";
+
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(100%)";
+        }
+
+        let overlay = document.getElementById("cartOverlay");
+        overlay.addEventListener("click", function () {
+            document.body.style.overflow = "scroll";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "none";
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(100%)";
+        })
+
+        // --------------------------------------- Form Validation and Open and Close form --------------------------------------------------------
+        // Form Validations
+        document.getElementById('orderForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            let isValid = true;
+
+            // Full name validation
+            const name = document.getElementById('name').value.trim();
+            if (name === '') {
+                document.getElementById('nameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('nameError').classList.add('hidden');
+            }
+
+            // Mobile number validation
+            const contactnumber = document.getElementById('contactnumber').value.trim();
+            const contactRegex = /^[0-9]{10}$/;
+            if (!contactRegex.test(contactnumber)) {
+                document.getElementById('contactError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('contactError').classList.add('hidden');
+            }
+
+            // Address validation
+            const address = document.getElementById('address').value.trim();
+            if (address === '') {
+                document.getElementById('addressError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('addressError').classList.add('hidden');
+            }
+
+            if (isValid) {
+                // If all fields are valid, submit the form
+                sendWhatsAppMessage();
+                this.submit();
+            }
+        });
+        function openForm() {
+            document.body.style.overflow = "hidden";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "none";
+
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(100%)";
+            let formOverlay = document.getElementById("formOverlay");
+            formOverlay.style.display = "block";
+            let formSection = document.getElementById("formSection");
+            formSection.style.opacity = "1";
+            formSection.style.transform = "translateY(0%)";
+        }
+        function closeForm() {
+            document.body.style.overflow = "hidden";
+            let overlay = document.getElementById("cartOverlay");
+            overlay.style.display = "block";
+
+            let cart = document.getElementById("cart");
+            cart.style.transform = "translateX(0px)";
+            let formOverlay = document.getElementById("formOverlay");
+            formOverlay.style.display = "none";
+            let formSection = document.getElementById("formSection");
+            formSection.style.opacity = "0";
+            formSection.style.transform = "translateY(100%)";
+        }
+
+        // ---------------------------------------------------- All About Alters ----------------------------------------------------------------------------
+
+        const closeAlertButton = document.querySelectorAll('.closeNewAlert');
+        closeAlertButton.forEach(button => {
+            button.addEventListener('click', function () {
+                const newAlert = document.getElementById('newAlert');
+                newAlert.style.transform = 'translateY(200%)';
+            });
+        });
+
+        const addToCartButtons = document.querySelectorAll('.addToCart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                let newAlert = document.getElementById("newAlert");
+                newAlert.style.transform = 'translateY(0px)';
+            })
+
+        });
+
+        // Remove items from cart
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     // Check if there's an alert state in session storage
+        //     // if (sessionStorage.getItem('alertMessage')) {
+        //     //     showAlert(sessionStorage.getItem('alertMessage'), sessionStorage.getItem('alertClass'));
+        //     //     // sessionStorage.removeItem('alertMessage');
+        //     //     // sessionStorage.removeItem('alertClass');
+        //     // }
+
+        //     // Add to Cart buttons
+        //     // const addToCartButtons = document.querySelectorAll('.addToCart');
+        //     // addToCartButtons.forEach(button => {
+        //     //     button.addEventListener('click', function () {
+        //     //         showAlert('Product added to cart', 'bg-green-600');
+        //     //         // sessionStorage.setItem('alertMessage', 'Product added to cart');
+        //     //         // sessionStorage.setItem('alertClass', 'bg-green-600');
+        //     //     });
+        //     // });
+
+        //     // Remove from Cart buttons
+        //     // const removeFromCartButtons = document.querySelectorAll('.removeItem');
+        //     // removeFromCartButtons.forEach(removeButton => {
+        //     //     removeButton.addEventListener('click', function () {
+        //     //         console.log();
+        //     //         showAlert('Product removed from cart', 'bg-red-600');
+        //     //         // sessionStorage.setItem('alertMessage', 'Product removed from cart');
+        //     //         // sessionStorage.setItem('alertClass', 'bg-red-600');
+
+        //     //         // Cart still open
+        //     //         // let cart = document.getElementById("cart");
+        //     //         // cart.style.transform = "translateX(0px)";
+        //     //     });
+        //     // });
+
+        //     // // Function to show alert
+        //     // function showAlert(message, alertClass) {
+        //     //     // const newAlert = document.getElementById('newAlert');
+        //     //     // const alertBox = newAlert.querySelector('.alertBox');
+        //     //     // alertBox.className = `alertBox p-[15px] md:px-[40px] md:py-[20px] flex w-[1000px] gap-[20px] justify-between items-center rounded-[0px]  md:flex-row md:rounded-[20px] drop-shadow-xl ${alertClass}`;
+        //     //     // alertBox.querySelector('p').innerText = message;
+        //     //     // newAlert.style.transform = 'translateY(0px)';
+        //     //     // setTimeout(() => {
+        //     //     //     newAlert.style.transform = 'translateY(200%)';
+        //     //     // }, 8000); // Hide after 5 seconds
+        //     //     console.log("Remove Btton --------------------------");
+                
+
+        //     // }
+
+        //     // Close alert button
+
+        // });
+        function showAlert(message, alertClass) {
+                const newAlert = document.getElementById('newAlert');
+                const alertBox = newAlert.querySelector('.alertBox');
+                alertBox.className = `alertBox p-[15px] md:px-[40px] md:py-[20px] flex w-[1000px] gap-[20px] justify-between items-center rounded-[0px]  md:flex-row md:rounded-[20px] drop-shadow-xl ${alertClass}`;
+                alertBox.querySelector('p').innerText = message;
+                newAlert.style.transform = 'translateY(0px)';
+                setTimeout(() => {
+                    newAlert.style.transform = 'translateY(200%)';
+                }, 6000); // Hide after 5 seconds
+                console.log("Remove Btton --------------------------");
+        }
+
+
+        // ------------------------------------------ Search Functionality ---------------------------------------------------------
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function () {
+            let searchQuery = this.value.toLowerCase();
+
+            console.log(searchQuery);
+            let productCards = document.querySelectorAll('.product-card');
+            let noResultsMessage = document.getElementById('notFound');
+
+            let anyVisible = false;
+            productCards.forEach(card => {
+                let productNameElement = card.querySelector('.searchTags');
+                let productName = productNameElement.textContent.toLowerCase();
+                if (productName.includes(searchQuery)) {
+                    card.classList.remove('hidden');
+                    anyVisible = true;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (!anyVisible) {
+                noResultsMessage.classList.remove('hidden');
+            } else {
+                noResultsMessage.classList.add('hidden');
+            }
+        });
+
+        // --------------------------------------------- End of Search functionality ---------------------------------------------------------
+
+
+        // 
+
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     updateOrderButtonState(); // Initial call to set button state
+        // });
+
+
+        // -------------------------------------------- Quantity Increment and Decrement -----------------------------------------------------
+
+        // function dec() {
+        //     console.log("Hello World");
+
+        //     console.log("Clicked Meeeee");
+
+        //     const action = event.target.getAttribute('data-action');
+        //     const form = event.target.closest('form');
+        //     const quantityInput = form.querySelector('.quantity');
+        //     const quantityDisplay = form.querySelector('.quantity-display');
+        //     const isQuantity = quantityInput.getAttribute('data-is-quantity') === 'true';
+        //     console.log(isQuantity)
+        //     const increment = isQuantity ? 1 : 250;
+        //     let currentQuantity = parseInt(quantityInput.value);
+        //     let newQuantity = currentQuantity;
+        //     console.log("dec")
+        //     if (action === 'decrease') {
+        //         newQuantity -= increment;
+        //         if (isQuantity) {
+        //             if (newQuantity < 1) {
+        //                 newQuantity = 1;
+        //             }
+        //         } else {
+        //             console.log("else")
+        //             if (newQuantity < 250) {
+        //                 newQuantity = 250;
+        //             }
+        //         }
+        //     } else if (action === 'increase') {
+        //         newQuantity += increment;
+        //     }
+
+        //     quantityInput.value = newQuantity;
+        //     quantityDisplay.innerText = newQuantity;
+
+        //     updateCart(form);
+
+        // }
+        // function incre() {
+        //     const action = event.target.getAttribute('data-action');
+        //     const form = event.target.closest('form');
+        //     const quantityInput = form.querySelector('.quantity');
+        //     const quantityDisplay = form.querySelector('.quantity-display');
+        //     const isQuantity = quantityInput.getAttribute('data-is-quantity') === 'true';
+        //     const increment = isQuantity ? 1 : 250;
+        //     let currentQuantity = parseInt(quantityInput.value);
+        //     let newQuantity = currentQuantity;
+        //     console.log("incr")
+        //     console.log(isQuantity)
+        //     if (action === 'decrease') {
+        //         newQuantity -= increment;
+        //         if (isQuantity) {
+        //             if (newQuantity < 1) {
+        //                 newQuantity = 1;
+        //             }
+        //         } else {
+        //             console.log("else")
+        //             if (newQuantity < 250) {
+        //                 newQuantity = 250;
+        //             }
+        //         }
+        //     } else if (action === 'increase') {
+        //         newQuantity += increment;
+        //     }
+
+        //     quantityInput.value = newQuantity;
+        //     quantityDisplay.innerText = newQuantity;
+
+        //     updateCart(form);
+        // }
+
+        // function Increment_Decrement() {
+        //     console.log("Hello World");
+        //     console.log("Clicked Meeeee");
+        //     const action = event.target.getAttribute('data-action');
+        //     const form = event.target.closest('form');
+        //     const quantityInput = form.querySelector('.quantity');
+        //     const quantityDisplay = form.querySelector('.quantity-display');
+        //     const isQuantity = quantityInput.getAttribute('data-is-quantity') === 'true';
+        //     const weight = event.target.getAttribute('data-weight')
+        //     console.log(weight)
+        //     let increment = parseInt(weight);
+        //     let currentQuantity = parseInt(quantityInput.value);
+        //     let newQuantity = currentQuantity;
+        //     console.log("dec")
+        //     if (action === 'decrease') {
+        //         newQuantity -= increment;
+        //         if (isQuantity) {
+        //             if (newQuantity < 1) {
+        //                 newQuantity = 1;
+        //             }
+        //         } else {
+        //             console.log("else")
+        //             if (newQuantity < increment) {
+        //                 newQuantity = increment;
+        //             }
+        //         }
+        //     } else if (action === 'increase') {
+        //         console.log("^^^^^^^^")
+        //         console.log(newQuantity)
+        //         console.log(increment)
+        //         newQuantity = newQuantity + increment;
+        //     }
+        //     quantityInput.value = newQuantity;
+        //     quantityDisplay.innerText = newQuantity;
+        //     updateCart(form);
+        //     updateOrderButtonState()
+
+        // }
+        function formatWeight(quantity, is_quantity) {
+            // console.log("----------------------- This is Quantity and is Qut");
+            // console.log(quantity);
+            // console.log(is_quantity);
+
+
+
+            if (is_quantity == true) {
+                console.log("print");
+                return quantity + ' pcs';
+            }
+            else {
+                if (quantity >= 1000) {
+                    return (quantity / 1000).toFixed(2) + " kg";
+                } else {
+                    return quantity + " g";
+                }
+            }
+        }
+
+        function Increment_Decrement() {
+            // console.log("Hello World");
+            // console.log("Clicked Meeeee");
+
+            const action = event.target.getAttribute('data-action');
+            const form = event.target.closest('form');
+            const quantityInput = form.querySelector('.quantity');
+            const quantityDisplay = form.querySelector('.quantity-display');
+            const isQuantity = quantityInput.getAttribute('data-is-quantity') === 'true';
+            const weight = parseInt(event.target.getAttribute('data-weight'));
+
+            console.log(weight);
+
+            let currentQuantity = parseInt(quantityInput.value);
+            let newQuantity = currentQuantity;
+
+            if (action === 'decrease') {
+                newQuantity -= weight;
+                if (isQuantity) {
+                    if (newQuantity < 1) {
+                        newQuantity = 1;
+                    }
+                } else {
+                    if (newQuantity < weight) {
+                        newQuantity = weight;
+                    }
+                }
+            } else if (action === 'increase') {
+                newQuantity += weight;
+            }
+
+            quantityInput.value = newQuantity;
+
+            // Update quantity display with formatted value
+            quantityDisplay.innerText = formatWeight(newQuantity, isQuantity);
+
+            // Call any additional functions needed
+            updateCart(form);
+            updateOrderButtonState();
+            
+        }
+
+
+
+        // --------------------------------------- Quantity Incre/Decre Btn Allow / Disable -----------------------------------------------------------
+
+        // function disableButtonById(buttonClass, id) {
+        //     // console.log("This is Btnclass and Id " + buttonClass, id);
+
+        //     // Use template literals for clearer and more accurate attribute selection
+        //     // var buttonContainer = document.querySelector(`.${buttonClass}[data-id="${id}"]`);
+
+        //     let buttonContainer = document.querySelector(`[data-item-id="${id}"]`);
+        //     // let buttonContainer = id.getElementsByClassName('decBtn');
+
+        //     let decBtn = buttonContainer.getElementsByClassName('decBtn');
+
+        //     // console.log(decBtn);
+
+        //     // console.log(buttonContainer);
+
+        //     // console.log("disable");
+        //     // console.log('Button Container:', buttonContainer);
+
+
+        //     if (buttonContainer) {
+        //         // Find the button within the selected container
+        //         var button = buttonContainer.querySelector('button');
+        //         console.log('Button:', button);
+
+        //         if (button) {
+        //             button.disabled = true; // Disable the button
+        //             button.classList.add('bg-gray-400'); // Add disabled appearance class
+        //             button.classList.remove('bg-[#34A853]'); // Remove active appearance class
+        //         } else {
+        //             console.error('Button element not found');
+        //         }
+        //     } else {
+        //         console.error('Button container with specified data-id not found');
+        //     }
+        // }
+
+        // function allowButtonById(buttonClass, id) {
+        //     // Use template literals for clearer and more accurate attribute selection
+        //     let buttonContainer = document.querySelector(`[data-item-id="${id}"]`);
+
+        //     console.log("allow");
+        //     console.log('Button Container:', buttonContainer);
+
+        //     if (buttonContainer) {
+        //         // Find the button within the selected container
+        //         var button = buttonContainer.querySelector('button');
+        //         console.log('Button:', button);
+
+        //         if (button) {
+        //             button.disabled = false; // Disable the button
+        //             button.classList.add('bg-[#34A853]'); // Add disabled appearance class
+        //             button.classList.remove('bg-gray-400'); // Remove active appearance class
+        //         } else {
+        //             console.error('Button element not found');
+        //         }
+        //     } else {
+        //         console.error('Button container with specified data-id not found');
+        //     }
+        // }
+
+        // -------------------------------------- Button Disable function -----------------------------------------------
+        function disableBtn(data) {
+            // console.log("this is Disable Data :" + data);
+            // console.log(data);
+            // console.log("data weight" + data.item_weight);
+            // console.log("data New Quantity" + data.new_quantity);
+            console.log("------------------------------------------------- Cart Items");
+            
+            console.log(data.cart_items);
+            
+            data.cart_items.forEach(item => {
+                console.log("Product Name: " + item.product.name);
+                console.log("Data Weight: " + item.product.weight);
+                console.log("Data New Quantity: " + item.quantity);
+                console.log(item);
+
+                // Check if the quantity matches the product weight
+                if (item.quantity === item.product.weight) {
+                    console.log("Quantity Matched");
+
+                    // Select the form element with the correct data-item-id
+                    let form = document.querySelector(`form.update-quantity-form[data-item-id="${item.cart_id}"]`);
+                    console.log("-----------------This is form ----------------");
+                    
+                    console.log(form);
+                    
+                    if (form){
+                        // Find the decrement button within this form
+                        let decBtn = form.querySelector('.decBtn');
+
+                        if (decBtn) {
+                            decBtn.disabled = true; // Disable the button
+                            decBtn.classList.add('bg-gray-400'); // Add disabled appearance class
+                            decBtn.classList.remove('bg-[#34A853]'); // Remove active appearance class
+                            console.log("Decrement button disabled for product: " + item.product.name);
+                        } else {
+                            console.log("Decrement button not found for product: " + item.product.name);
+                        }
+                    } 
+                    else {
+                        console.log("Form not found for product: " + item.product.name);
+                    }
+                }
+                else{
+                    let form = document.querySelector(`form.update-quantity-form[data-item-id="${item.cart_id}"]`);
+                    console.log("-----------------This is form ----------------");
+                    
+                    console.log(form);
+                    
+                    if (form){
+                        // Find the decrement button within this form
+                        let decBtn = form.querySelector('.decBtn');
+
+                        if (decBtn) {
+                            decBtn.disabled = false; // Disable the button
+                            decBtn.classList.add('bg-[#34A853]'); // Add disabled appearance class
+                            decBtn.classList.remove('bg-gray-400'); // Remove active appearance class
+                            console.log("Decrement button Enable for product: " + item.product.name);
+                        } else {
+                            console.log("Decrement button not found for product: " + item.product.name);
+                        }
+                    }
+                }
+            });
+
+
+            // const cartItemsHtml = data.cart_items.map(item =>{
+
+            // })
+
+
+        }
+        // ---------------------------------------------- Update Cart Form / Info ----------------------------------------------------------------
+
+
+        function updateCart(form) {
+            const itemId = form.getAttribute('data-item-id');
+            const quantity = form.querySelector('.quantity').value;
+
+            fetch(`/update_cart_item/${itemId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({ quantity: quantity })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.error) {
+                        // Retrieve cartData from local storage
+                        let cartData = JSON.parse(localStorage.getItem('cartData')) || {
+                            success: true,
+                            total: 0,
+                            cart_items: [],
+                            total_items_in_g: 0,
+                            total_items_in_quantity: 0,
+                            total_products: 0
+                        };
+
+                        // Ensure cart_id from data is used
+                        let cart_id = data.cart_id || itemId;
+
+                        // Find the index of the updated item in cartData
+                        let itemIndex = cartData.cart_items.findIndex(item => item.cart_id == cart_id);
+
+                        if (itemIndex !== -1) {
+                            // Update the existing item in cartData
+                            cartData.cart_items[itemIndex].quantity = data.new_quantity;
+
+                            // Ensure price is correctly updated
+                            // cartData.cart_items[itemIndex].product.price = data.single_total_product_price;
+
+                            console.log(`Updated Item ${cart_id}:`);
+                            console.log(`New Quantity: ${data.new_quantity}`);
+                            console.log(`New Price: ${data.single_total_product_price}`);
+                        } else {
+                            // Add new item to cartData if not already present
+                            cartData.cart_items.push({
+                                product: data.product,
+                                quantity: data.new_quantity,
+                                is_quantity: data.is_quantity,
+                                cart_id: cart_id // Use the correct cart_id
+                            });
+                        }
+
+                        // Update the totals in cartData
+                        cartData.total = data.total;
+                        cartData.total_items_in_g = data.total_items_in_g;
+                        cartData.total_items_in_quantity = data.total_items_in_quantity;
+                        cartData.total_products = data.total_products;
+
+                        // Store the updated cartData back to local storage
+                        localStorage.setItem('cartData', JSON.stringify(cartData));
+
+                        // Update the UI with the new cartData
+                        updateCartUI(cartData);
+                        disableBtn(data);
+                    }
+                });
+        }
+
+        function updateCartUI(cartData) {
+            const totalAmountFormatted = `₹${cartData.total.toFixed(2)}`;
+            // document.getElementById('cartMoneyCount').innerText = totalAmountFormatted;
+            document.querySelectorAll('.total-amount').forEach(element => {
+                element.innerText = `₹${cartData.total.toFixed(2)}`;
+            });
+            document.querySelector('.total-items').innerText = `${cartData.total_items_in_quantity.toFixed(2)}`;
+            document.querySelector('.total-items1').innerText = (cartData.total_items_in_g) / 1000 + "Kg";
+            updateOrderButtonState();
+        }
+
+
+
+        console.log('Before update:', JSON.parse(localStorage.getItem('cartData')));
+        // Update logic here
+        console.log('After update:', JSON.parse(localStorage.getItem('cartData')));
+
+
+        // ----------------------------------------- Order now Btn Allow/ Disable Btn ----------------------------------------------
+        function updateOrderButtonState() {
+            console.log("------------------------------------- update button -------------------------------------------")
+            // const totalAmountElement = document.querySelector('.total-amount');
+            const totalAmountElements = document.querySelectorAll('.total-amount');
+
+            // Loop through each element to update its value
+            totalAmountElements.forEach(element => {
+                // Extract the numeric value, removing the '₹' symbol
+                const totalAmount = parseFloat(element.innerText.replace('₹', ''));
+
+                // Perform any calculations or updates you need
+                // const updatedAmount = totalAmount + 100; // Example: Adding 100 to the amount
+
+                // Update the element with the new amount, formatted with the '₹' symbol
+                // element.innerText = `₹${updatedAmount.toFixed(2)}`;
+
+                // 
+                // const totalAmount = parseFloat(totalAmountElement.innerText.replace('₹', ''));
+                const orderButton = document.querySelector('.order-button');
+                // let cartMoneyCount = document.getElementById("cartMoneyCount");
+                // cartMoneyCount.style.color = "#fff";
+                console.log(" --------------------------------This is The price" + totalAmount);
+                console.log("This is the total amt");
+
+                if (totalAmount <= 299) {
+                    orderButton.disabled = true;
+                    orderButton.classList.remove('bg-[#34A853]');
+                    orderButton.classList.add('bg-[#707070]');
+                    orderButton.classList.add('cursor-not-allowed');
+                } else {
+                    orderButton.disabled = false;
+                    orderButton.classList.remove('bg-[#707070]');
+                    orderButton.classList.add('bg-[#34A853]');
+                    orderButton.classList.remove('cursor-not-allowed');
+
+                }
+            });
+        }
+
+        // ---------------------------------------------- Funtion for the Update total Weight and price -------------------------------------------------------------
+
+
+        function updateTotalWeightAndPrice() {
+            let totalWeight = 0;
+            let totalPrice = 0;
+
+            document.querySelectorAll('.cart').forEach(item => {
+                const productWeight = parseFloat(item.querySelector('.quantity').value);
+                const productActualPrice = parseFloat(item.querySelector('.itemProductPrice').innerText);
+                const isQuantity = item.querySelector('input[name="quantity"]').getAttribute('data-is-quantity') === 'true';
+
+                let itemPrice;
+
+                if (isQuantity) {
+                    itemPrice = productWeight * productActualPrice;
+                } else {
+                    itemPrice = (productWeight / 1000) * productActualPrice;
+                }
+
+                totalWeight += productWeight;
+                totalPrice += itemPrice;
+            });
+
+            document.querySelector('.total-items').innerText = totalWeight.toFixed(1);
+            // document.querySelector('.total-amount').innerText = `₹${totalPrice.toFixed(2)}`;
+            // document.querySelector('.total-amount-2').innerText = `₹${totalPrice.toFixed(2)}`;
+            document.querySelectorAll('.total-amount').forEach(element => {
+                element.innerText = `₹${data.total.toFixed(2)}`;
+            });
+        }
+
+        //------------------------------------------------ Whatsapp Msg Btn Send
+        function sendWhatsAppMessage() {
+            let products = '';
+            const cartItems = document.querySelectorAll('.cart');
+
+            cartItems.forEach(item => {
+                const productName = item.querySelector('.cartProductName').innerText;
+                let rawWeight = parseFloat(item.querySelector('.quantity').value);  // e.g. 0.5 for 500 g
+                const productPrice = parseFloat(item.querySelector('.itemProductPrice').innerText.replace(/[^0-9.]/g, ''));
+                const isQuantity = item.querySelector('input[name="quantity"]').dataset.isQuantity === 'true';
+            
+                let displayWeight, displayUnit, itemPrice;
+            
+                if (isQuantity) {
+                    // “Piece” logic stays the same
+                    displayWeight = rawWeight;
+                    displayUnit   = 'Piece';
+                    itemPrice     = rawWeight * productPrice;
+                } else {
+                    // rawWeight is grams if your input value is in grams, or kg if in kg?
+                    // Assuming rawWeight is in grams; convert to kg for price calc:
+                    const weightKg = rawWeight / 1000;
+            
+                    itemPrice = weightKg * productPrice;
+            
+                    if (weightKg < 1) {
+                        displayWeight = Math.round(rawWeight);  // show grams, rounded
+                        displayUnit   = 'g';
+                    } else {
+                        displayWeight = +(weightKg.toFixed(3));  // show up to 3 decimal places
+                        displayUnit   = 'kg';
+                    }
+                }
+            
+                products += 
+                    `Product: ${productName}\n` +
+                    `Weight: ${displayWeight} ${displayUnit}\n` +
+                    `Unit Price: ₹${productPrice}\n` +
+                    `Total Price: ₹${itemPrice.toFixed(2)}\n` +
+                    `------------------------------------------\n`;
+            });
+
+            const totalAmount = document.querySelector('.total-amount').innerText
+            document.querySelectorAll('.total-amount').forEach(element => {
+                element.innerText.replace('₹', '');
+            });
+            const totalItems = document.querySelector('.total-items').innerText;
+            const totalProducts = document.querySelector('.total-products').innerText;
+
+            const customerName = document.querySelector('input[name="name"]').value;
+            const customerContactNumber = document.querySelector('input[name="contactnumber"]').value;
+            const customerAddress = document.querySelector('input[name="address"]').value;
+
+            const message = `*Customer Details*\nName: ${customerName}\nContact Number: ${customerContactNumber}\nAddress: ${customerAddress}\n*Order Details*\n------------------------------------------\n${products}\n*Total Items (in pieces): ${totalItems}*\n*Total Products: ${totalProducts}*\n*Grand Total: ${totalAmount}*`;
+
+            const whatsappURL = `https://wa.me/9075040813?text=${encodeURIComponent(message)}`;
+
+            window.open(whatsappURL, '_blank');
+        }
+
+
+        // ---------------------------------------------------- remove Item form cart -----------------------------------------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.addEventListener('click', function (e) {
+                // Check if the clicked element is a .removeFromCart link
+                const removeButton = e.target.closest('.removeFromCart');
+                if (removeButton) {
+                    e.preventDefault(); // Prevent the default anchor behavior
+                    removeCartItem(removeButton); // Call the function
+                }
+            });
+        });
+
+
+        function removeCartItem(button) {
+
+            console.log("removeeeeeeee");
+            // showAlert();
+
+            // Get the product ID from the button's data attribute
+            const productId = button.getAttribute('data-product-id');
+            console.log("Logged Product ID:", productId);
+            const isQuantity = button.getAttribute('data-is-quantity');
+            var button = $(this).find('button');
+
+            console.log("button:", button);
+            const cartDiv = document.querySelector(`div[data-item-id="${productId}"]`);
+            const button1 = document.querySelector(`a[data-product-id="${productId}"] button`);
+
+            console.log("cartDiv:", cartDiv);
+
+            fetch(`/delete-cart/${productId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}' // Ensure CSRF token is included
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Remove the cart div from the DOM
+                        if (cartDiv) {
+                            cartDiv.remove();
+                            updateCartContent(data);
+                            updateCartContent1(data);
+                            disableBtn(data);
+                            showAlert('Product removed from cart', 'bg-red-600');
+
+                            console.log('Cart div removed.');
+                            console.log(")))))))))))))))))))))))))) Removed - Data");
+                            console.log(data);
+                            
+                            
+                        } else {
+                            console.log('Cart div not found.');
+                        }
+
+
+                        if (button1) {
+                            button1.textContent = 'Add to Cart';
+                            button1.disabled = false;
+                            button1.classList.remove('bg-[#34A853]', 'text-white');
+                            button1.classList.add('bg-gray-200', 'text-[#5f5f5f]');
+
+
+                        } else {
+                            console.log('button1 not found');
+                        }
+
+                        // Update navigation bar total
+                        // document.getElementById('cartMoneyCount').innerText = `₹${data.total.toFixed(2)}`;
+                        // Update cart section total
+                        // document.querySelector('#cartBilling .total-products').innerText = `${data.total_products}`;
+                        // document.querySelector('.total-amount').innerText = `₹${data.total.toFixed(2)}`;
+                        document.querySelectorAll('.total-amount').forEach(element => {
+                            element.innerText = `₹${data.total.toFixed(2)}`;
+                            console.log("-------------------------- This is Data.total after REMOVE --------------------------------");
+                            
+                            console.log(data.total);
+                            
+                        });
+                        // document.querySelector('.total-amount-2').innerText = `₹${data.total.toFixed(2)}`;
+                        document.querySelector('.total-items').innerText = `${data.total_items_in_quantity.toFixed(2)}`;
+                        document.querySelector('.total-items1').innerText = (data.total_items_in_g) / 1000 + "Kg";
+                        updateOrderButtonState();
+
+                        console.log(isQuantity)
+                        // if (isQuantity == "False") {
+                        //     if (data.new_quantity == 250) {
+                        //         disableButtonById('myButtonClass', itemId); // Pass the specific product ID
+                        //     }
+                        //     else {
+                        //         allowButtonById('myButtonClass', itemId); // Pass the specific product ID
+                        //     }
+                        // }
+                        // else {
+                        //     if (data.new_quantity == 1) {
+                        //         disableButtonById('myButtonClass', itemId); // Pass the specific product ID
+                        //     }
+                        //     else {
+                        //         allowButtonById('myButtonClass', itemId); // Pass the specific product ID
+                        //     }
+                        // }
+                    } else {
+                        console.log('Error: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+
+        }
+
+        $(document).ready(function () {
+            $('.removeFromCart').on('click', function (e) {
+                e.preventDefault();
+                removeCartItem(this);
+            });
+        });
+
+
+        // ---------------------------------------- detect Scroll Postion ----------------------------------------------------
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Restore the scroll position
+            const scrollPosition = localStorage.getItem('scrollPosition');
+            if (scrollPosition) {
+                window.scrollTo(0, parseInt(scrollPosition, 10));
+                localStorage.removeItem('scrollPosition'); // Remove the item after restoring
+            }
+
+            // Save the scroll position using pagehide event
+            window.addEventListener('pagehide', function () {
+                localStorage.setItem('scrollPosition', window.scrollY);
+            });
+        });
+
+
+        // ------------------------------------------  JavaScript function called from Django view! ---------------------------------------------------
+        function myFunction() {
+            console.log('JavaScript function called from Django view!');
+
+            // Select all form elements with the class 'update-quantity-form'
+            const forms = document.querySelectorAll('.update-quantity-form');
+
+            forms.forEach(form => {
+                // Retrieve the data attributes
+                const itemId = form.getAttribute('data-item-id');
+                const isQuantity = form.getAttribute('data-is-quantity');
+                const quantity = form.getAttribute('data-quantity');
+
+                console.log('Item ID:', itemId);
+                console.log('Is Quantity:', isQuantity);
+                console.log('Quantity:', quantity);
+
+                // if (isQuantity === "False") {
+                //     if (quantity == 250) {
+                //         disableButtonById('myButtonClass', itemId);
+                //     } else {
+                //         allowButtonById('myButtonClass', itemId);
+                //     }
+                // } else {
+                //     if (quantity == 1) {
+                //         disableButtonById('myButtonClass', itemId);
+                //     } else {
+                //         allowButtonById('myButtonClass', itemId);
+                //     }
+                // }
+            });
+        }
+
+        // Call the function when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            myFunction();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Restore scroll position
+            const scrollPosition = sessionStorage.getItem('scrollPosition');
+            if (scrollPosition !== null) {
+                window.scrollTo(0, parseInt(scrollPosition, 10));
+                sessionStorage.removeItem('scrollPosition');
+            }
+
+            // --------------------------------------- Handling Add to cart -----------------------------------------------------
+
+
+            // Handle Add to Cart button click
+            document.querySelectorAll('.addToCart').forEach(link => {
+
+
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const productId = this.dataset.productId;
+                    console.log("This is product " + productId);
+
+
+                    const button = this.querySelector('button');
+                   
+                    fetch(`{% url "add_cart" 0 %}`.replace('0', productId), {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCsrfToken() // Adjust based on your CSRF handling
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                updateCartContent(data);
+                                updateCartContent1(data);
+                                disableBtn(data);
+                                showAlert('Product added to cart', 'bg-green-600');
+                                button.textContent = 'Added to Cart';
+                                button.disabled = true;
+                                button.classList.remove('bg-gray-200', 'text-[#5f5f5f]');
+                                button.classList.add('bg-[#34A853]', 'text-white');
+                                // Update navigation bar total
+                                console.log("Added to Cart ----------------------------------------");
+
+                                // document.querySelector('.total-amount').innerText = `₹${data.total.toFixed(2)}`;
+                                document.querySelectorAll('.total-amount').forEach(element => {
+                                    element.innerText = `₹${data.total.toFixed(2)}`;
+                                    console.log("-------------------------- This is Data.total after ADD TO CART --------------------------------");
+                                    console.log(data.total);
+                                });
+                                
+                              
+
+                                // formatWeight(data.product.display_weight);
+                                // Save scroll position
+                                sessionStorage.setItem('scrollPosition', window.scrollY);
+                            } else {
+                                console.error('Error:', data.error);
+                                showAlert(data.error, 'bg-red-600');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+
+            });
+
+
+            function getCsrfToken() {
+                const metaTag = document.querySelector('meta[name="csrf-token"]');
+                if (metaTag) {
+                    return metaTag.getAttribute('content');
+                } else {
+                    console.error('CSRF token meta tag not found');
+                    return ''; // Return an empty string or handle it appropriately
+                }
+            }
+
+
+            // Show alert if there's a message in session storage
+            // const alertMessage = sessionStorage.getItem('alertMessage');
+            // const alertClass = sessionStorage.getItem('alertClass');
+            // if (alertMessage && alertClass) {
+            //     showAlert(alertMessage, alertClass);
+            //     sessionStorage.removeItem('alertMessage');
+            //     sessionStorage.removeItem('alertClass');
+            // }
+        });
+
+
+        // ----------------------------------------- Hide and show Cart Billing Div ---------------------------------------------------------
+        function updateCartContent1(data) {
+            console.log("Try Products" + data.total_products);
+            if (data.total_products === 0) {
+                console.log("Cart Billing Hided");
+                // let cartBilling  = document.getElementById("cartBilling");
+                // cartBilling.style.display = "none";
+                document.querySelector('#cartBill')?.classList.add('hidden');
+                document.querySelector('#cartBill')?.classList.remove('block');
+                document.querySelector('#orderNowNowBtn')?.classList.add('hidden');
+                document.querySelector('#orderNowNowBtn')?.classList.remove('block');
+            }
+            else {
+                console.log("Cart Billing is showing");
+
+                document.querySelector('#cartBill')?.classList.remove('hidden');
+                document.querySelector('#cartBill')?.classList.add('block');
+                document.querySelector('#orderNowNowBtn')?.classList.remove('hidden');
+                document.querySelector('#orderNowNowBtn')?.classList.add('block');
+            }
+        }
+
+        // -------------------------------------------- Upadte Cart Billing Content ------------------------------------------------------
+
+
+        // storing data in localStorage 
+
+        // function saveCartData(data) {
+        //     localStorage.setItem('cartData', JSON.stringify(data));
+        //     console.log("Data Restored");
+        //     console.log(JSON.stringify(data));
+        //     console.log(data);
+
+        // }
+
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     const savedCartData = localStorage.getItem('cartData');
+        //     if (savedCartData) {
+        //         const data = JSON.parse(savedCartData);
+        //         updateCartContent(data);
+        //     }
+        // });
+
+
+        // local storage 
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartData = getCartData();
+            updateCartContent(cartData);
+            disableBtn(cartData);
+        });
+
+        function getCartData() {
+            const savedCartData = localStorage.getItem('cartData');
+            console.log("Retrieved cart data:", savedCartData);
+            return savedCartData ? JSON.parse(savedCartData) : {};
+        }
+
+        function saveCartData(data) {
+            console.log("Saving cart data:", JSON.stringify(data));
+            localStorage.setItem('cartData', JSON.stringify(data));
+        }
+
+        function updateCartContent(data) {
+            console.log("Updating cart with data:", data);
+            // Implement the logic to update the cart content based on data
+        }
+
+        function updateCartContent(data) {
+            console.log("Updating cart with data:", data);
+            updateCartContent1(data);
+            // console.log("this the values of " + item.product.weight, item.is_quantity);
+            // console.log("Value of is quantity" + data.cart_items.is_quantity);
+
+            const cartContainer = document.querySelector('.cart-container');
+            const cartBilling = document.querySelector('#cartBill');
+            const orderButton = document.querySelector('.order-button');
+
+            // Handle empty cart
+
+            if (data.total_products === 0) {
+                cartContainer.innerHTML = '<h1 class="sora block p-[20px]">Your Cart is empty</h1>';
+                cartBilling?.classList.add('hidden');
+                if (orderButton) {
+                    orderButton.classList.add('cursor-not-allowed');
+                    orderButton.classList.remove('cursor-pointer');
+                    orderButton.disabled = true;
+                }
+                // Clear the cart data from local storage
+                localStorage.removeItem('cartData');
+            } else {
+                const cartItemsHtml = data.cart_items.map(item => `
+            <div class="cart w-full flex items-center justify-between" data-item-id="${item.product.id}">
+                <div class="cart-item flex items-center gap-[15px]">
+                    <div class="w-[80px] h-[80px] sm:w-[100px] sm:h-[100px] rounded-[8px] sm:rounded-[20px] overflow-hidden">
+                        <img src="${item.product.primary_image}" alt="${item.product.name}">
+                    </div>
+                    
+                    <div class="flex items-start flex-col gap-[10px]">
+                        <div>
+                            <h1 class="cartProductName product-name text-[14px] sm:text-[16px] font-semibold">${item.product.name}</h1>
+                            <p class="cartProductGrams">${item.product.display_weight} ${item.is_quantity ? 'piece' : 'g'}</p>
+                        </div>
+                      
+                        <div>
+                            <p class="text-[14px] sm:text-[16px] font-medium text-green-700">₹<span class="itemProductPrice">${item.product.price}</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form class="update-quantity-form" data-item-id="${item.cart_id}" data-is-quantity="${item.is_quantity}" data-quantity="${item.quantity}">
+                        <div class="w-full flex items-center justify-between mt-2 flex-col gap-[5px]">
+                           
+                            <div class="flex items-center border rounded-[8px] w-[140px] sm:w-[160px]">
+                                <div onclick="Increment_Decrement()" class="w-[35px] h-[35px] myButtonClass bg-gray-200">
+                                    <button type="button" class="decBtn h-[35px] w-[35px] flex items-center justify-center bg-[#34A853] rounded-s-[8px] text-white change-quantity" data-action="decrease" data-is-quantity="${item.is_quantity}" data-price="${item.product.price}" data-weight="${item.product.weight}">-</button>
+                                </div>
+                                <div class="h-[35px] px-[10px] w-full flex items-center justify-center">
+                                    <p class="quantity-display text-nowarp text-[13px] sm:text-[15px]">
+                                        ${item.is_quantity ? item.quantity + ' pcs' : (item.quantity >= 1000 ? (item.quantity / 1000) + ' Kg' : item.quantity + ' g')}
+</p>
+                                    <input id="quantity" type="hidden" class="quantity" name="quantity" value="${item.quantity}" data-price="${item.product.price}" data-is-quantity="${item.is_quantity}">
+                                </div>
+                                <div onclick="Increment_Decrement()" class="w-[35px] h-[35px] myButtonClass">
+                                    <button type="button" class="incBtn h-[35px] w-[35px] flex items-center justify-center bg-[#34A853] rounded-e-[8px] text-white change-quantity" data-action="increase" data-is-quantity="${item.is_quantity}" data-price="${item.product.price}" data-weight="${item.product.weight}">+</button>
+                                </div>
+                            </div>
+                            <a class="removeFromCart" href="#" data-product-id="${item.product.id}" data-is-quantity="${item.is_quantity}">
+                                <h2 class="removeItem w-[100%] px-[20px] py-[4px] bg-red-500 rounded-full font-medium text-white text-[12px] mt-[5px]">Remove</h2>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `).join('');
+                cartContainer.innerHTML = cartItemsHtml;
+                cartBilling?.classList.remove('hidden');
+                if (orderButton) {
+                    orderButton.classList.remove('cursor-not-allowed');
+                    orderButton.classList.add('cursor-pointer');
+                    orderButton.disabled = false;
+                }
+            }
+
+            // Update totals
+            document.querySelector('.total-products').innerText = data.total_products;
+            document.querySelector('.total-items').innerText = data.total_items_in_quantity;
+            document.querySelector('.total-items1').innerText = (data.total_items_in_g) / 1000 + "Kg";
+            // document.querySelector('.total-amount-2').innerText = `₹${data.total}`;
+            // document.querySelector('.total-amount').innerText = `₹${data.total}`;
+            document.querySelectorAll('.total-amount').forEach(element => {
+                element.innerText = `₹${data.total.toFixed(2)}`;
+            });
+
+            // Save cart data to local storage
+            saveCartData(data);
+
+            // Reattach event listeners for quantity buttons
+            updateOrderButtonState();
+
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>
